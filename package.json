@@ -1,0 +1,15 @@
+{
+  "name": "cv-pdf-ats",
+  "version": "1.0.0",
+  "description": "Générateur de CV ATS en PDF",
+  "main": "generate-pdf.js",
+  "scripts": {
+    "generate": "node generate-pdf.js"
+  },
+  "keywords": ["cv", "ats", "pdf"],
+  "author": "Arnaud Barotteaux",
+  "license": "MIT",
+  "dependencies": {
+    "puppeteer": "^21.0.0"
+  }
+}
