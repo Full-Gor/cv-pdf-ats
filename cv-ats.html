@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CV Arnaud Barotteaux - Développeur Full Stack</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
         * {
             margin: 0;
@@ -15,222 +15,172 @@
 
         body {
             font-family: 'Inter', 'Arial', sans-serif;
-            line-height: 1.6;
+            line-height: 1.4;
             color: #333;
-            background: #f5f5f5;
+            background: white;
+            font-size: 10px;
         }
 
         .container {
-            max-width: 210mm;
+            width: 210mm;
+            height: 297mm;
             margin: 0 auto;
             background: white;
-            box-shadow: 0 0 20px rgba(0,0,0,0.1);
-        }
-
-        /* Header avec couleur */
-        .header {
-            background: linear-gradient(135deg, #0a2540 0%, #1a4d7a 100%);
-            color: white;
-            padding: 40px 50px;
-            position: relative;
-        }
-
-        .header-content {
             display: flex;
-            align-items: center;
-            gap: 30px;
+        }
+
+        /* Colonne gauche */
+        .left-column {
+            width: 35%;
+            background: linear-gradient(180deg, #0a2540 0%, #1a4d7a 100%);
+            color: white;
+            padding: 20px 18px;
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 18px;
         }
 
         .profile-image {
-            width: 120px;
-            height: 120px;
+            width: 100px;
+            height: 100px;
             border-radius: 50%;
             object-fit: cover;
-            border: 4px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-        }
-
-        .header-text {
-            flex: 1;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: 12px;
         }
 
         .name {
-            font-size: 42px;
+            font-size: 20px;
             font-weight: 700;
-            margin-bottom: 8px;
-            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+            line-height: 1.2;
         }
 
         .title {
-            font-size: 20px;
-            font-weight: 300;
-            margin-bottom: 20px;
+            font-size: 11px;
+            font-weight: 400;
             opacity: 0.9;
-            letter-spacing: 0.5px;
+            line-height: 1.3;
         }
 
-        .contact-info {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            font-size: 14px;
-            margin-top: 15px;
+        .left-section {
+            margin-bottom: 16px;
+        }
+
+        .left-section-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            padding-bottom: 4px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            text-transform: uppercase;
         }
 
         .contact-item {
+            font-size: 9px;
+            margin-bottom: 6px;
             display: flex;
-            align-items: center;
-            gap: 8px;
-            opacity: 0.95;
+            align-items: flex-start;
+            gap: 6px;
+            line-height: 1.3;
         }
 
         .contact-item a {
             color: white;
             text-decoration: none;
-        }
-
-        /* Corps du CV */
-        .content {
-            padding: 40px 50px;
-        }
-
-        .section {
-            margin-bottom: 35px;
-        }
-
-        .section-title {
-            font-size: 22px;
-            font-weight: 700;
-            color: #0a2540;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 3px solid #0a2540;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* À propos */
-        .about-text {
-            font-size: 15px;
-            line-height: 1.8;
-            color: #555;
-            text-align: justify;
-        }
-
-        /* Expérience */
-        .experience-item {
-            margin-bottom: 25px;
-            padding-left: 20px;
-            border-left: 3px solid #00b4d8;
-            position: relative;
-        }
-
-        .experience-item::before {
-            content: '';
-            position: absolute;
-            left: -7px;
-            top: 5px;
-            width: 11px;
-            height: 11px;
-            background: #00b4d8;
-            border-radius: 50%;
-            border: 2px solid white;
-            box-shadow: 0 0 0 2px #00b4d8;
-        }
-
-        .experience-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 8px;
-        }
-
-        .experience-position {
-            font-size: 17px;
-            font-weight: 600;
-            color: #0a2540;
-            margin-bottom: 4px;
-        }
-
-        .experience-company {
-            font-size: 15px;
-            font-weight: 500;
-            color: #00b4d8;
-            margin-bottom: 4px;
-        }
-
-        .experience-date {
-            font-size: 14px;
-            color: #666;
-            font-style: italic;
-            white-space: nowrap;
-        }
-
-        .experience-description {
-            margin-top: 10px;
-            padding-left: 0;
-        }
-
-        .experience-description li {
-            font-size: 14px;
-            color: #555;
-            margin-bottom: 6px;
-            line-height: 1.6;
-            list-style-position: outside;
-            margin-left: 20px;
-        }
-
-        /* Compétences */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-
-        .skill-category {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 8px;
-            border-left: 4px solid #00b4d8;
-        }
-
-        .skill-category-title {
-            font-size: 16px;
-            font-weight: 600;
-            color: #0a2540;
-            margin-bottom: 12px;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
+            word-break: break-word;
         }
 
         .skill-tag {
-            background: white;
-            color: #0a2540;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 13px;
-            border: 1px solid #00b4d8;
-            font-weight: 500;
-        }
-
-        /* Centres d'intérêt */
-        .hobbies {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 9px;
+            display: inline-block;
+            margin: 3px 3px 3px 0;
+            border: 1px solid rgba(255, 255, 255, 0.3);
         }
 
         .hobby-item {
-            background: linear-gradient(135deg, #0a2540 0%, #1a4d7a 100%);
-            color: white;
-            padding: 10px 20px;
-            border-radius: 25px;
+            font-size: 9px;
+            margin-bottom: 4px;
+            padding-left: 12px;
+            position: relative;
+        }
+
+        .hobby-item::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #00b4d8;
+        }
+
+        /* Colonne droite */
+        .right-column {
+            width: 65%;
+            padding: 20px 20px 20px 18px;
+        }
+
+        .section {
+            margin-bottom: 14px;
+        }
+
+        .section-title {
             font-size: 14px;
+            font-weight: 700;
+            color: #0a2540;
+            margin-bottom: 8px;
+            padding-bottom: 3px;
+            border-bottom: 2px solid #0a2540;
+            text-transform: uppercase;
+        }
+
+        .about-text {
+            font-size: 9px;
+            line-height: 1.5;
+            color: #444;
+            text-align: justify;
+        }
+
+        /* Expérience condensée */
+        .experience-item {
+            margin-bottom: 10px;
+            padding-left: 12px;
+            border-left: 2px solid #00b4d8;
+        }
+
+        .experience-header {
+            margin-bottom: 3px;
+        }
+
+        .experience-position {
+            font-size: 11px;
+            font-weight: 600;
+            color: #0a2540;
+            display: inline;
+        }
+
+        .experience-company {
+            font-size: 10px;
             font-weight: 500;
+            color: #00b4d8;
+            display: inline;
+        }
+
+        .experience-date {
+            font-size: 8px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .experience-description {
+            font-size: 8px;
+            color: #555;
+            line-height: 1.4;
+            margin-top: 2px;
         }
 
         @media print {
@@ -239,49 +189,85 @@
             }
             .container {
                 box-shadow: none;
-                max-width: 100%;
             }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- Header -->
-        <div class="header">
-            <div class="header-content">
+        <!-- Colonne gauche (sidebar) -->
+        <div class="left-column">
+            <div class="profile-section">
                 <img src="PROFIL.jpg" alt="Arnaud Barotteaux" class="profile-image">
-                <div class="header-text">
-                    <h1 class="name">Arnaud Barotteaux</h1>
-                    <p class="title">Développeur Web Full Stack / Architecte Solutions</p>
-                    <div class="contact-info">
-                        <div class="contact-item">
-                            <span>📧</span>
-                            <a href="mailto:arnaudbarotteaux@gmail.com">arnaudbarotteaux@gmail.com</a>
-                        </div>
-                        <div class="contact-item">
-                            <span>📱</span>
-                            <span>+33 6 44 76 27 21</span>
-                        </div>
-                        <div class="contact-item">
-                            <span>🌐</span>
-                            <a href="https://portfolio1-plum-theta.vercel.app/index.html" target="_blank">Portfolio en ligne</a>
-                        </div>
-                    </div>
+                <h1 class="name">Arnaud Barotteaux</h1>
+                <p class="title">Développeur Full Stack<br>Architecte Solutions</p>
+            </div>
+
+            <!-- Contact -->
+            <div class="left-section">
+                <h2 class="left-section-title">Contact</h2>
+                <div class="contact-item">
+                    <span>📧</span>
+                    <a href="mailto:arnaudbarotteaux@gmail.com">arnaudbarotteaux@gmail.com</a>
                 </div>
+                <div class="contact-item">
+                    <span>📱</span>
+                    <span>+33 6 44 76 27 21</span>
+                </div>
+                <div class="contact-item">
+                    <span>🌐</span>
+                    <a href="https://portfolio1-plum-theta.vercel.app">portfolio1-plum-theta.vercel.app</a>
+                </div>
+            </div>
+
+            <!-- Compétences -->
+            <div class="left-section">
+                <h2 class="left-section-title">Compétences</h2>
+                <div style="margin-bottom: 8px;">
+                    <div style="font-size: 10px; font-weight: 600; margin-bottom: 4px;">Web</div>
+                    <span class="skill-tag">HTML5</span>
+                    <span class="skill-tag">CSS3/SASS</span>
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">TypeScript</span>
+                    <span class="skill-tag">PHP</span>
+                    <span class="skill-tag">Symfony</span>
+                    <span class="skill-tag">WordPress</span>
+                </div>
+                <div style="margin-bottom: 8px;">
+                    <div style="font-size: 10px; font-weight: 600; margin-bottom: 4px;">Mobile</div>
+                    <span class="skill-tag">React Native</span>
+                    <span class="skill-tag">Expo</span>
+                </div>
+                <div style="margin-bottom: 8px;">
+                    <div style="font-size: 10px; font-weight: 600; margin-bottom: 4px;">Bases de données</div>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">NoSQL</span>
+                </div>
+                <div>
+                    <div style="font-size: 10px; font-weight: 600; margin-bottom: 4px;">Design & No-Code</div>
+                    <span class="skill-tag">Figma</span>
+                    <span class="skill-tag">Softr</span>
+                    <span class="skill-tag">Airtable</span>
+                    <span class="skill-tag">Zapier</span>
+                </div>
+            </div>
+
+            <!-- Centres d'intérêt -->
+            <div class="left-section">
+                <h2 class="left-section-title">Centres d'intérêt</h2>
+                <div class="hobby-item">Sport - Force athlétique</div>
+                <div class="hobby-item">Lecture - Science fiction</div>
+                <div class="hobby-item">Arts martiaux - Kung fu</div>
             </div>
         </div>
 
-        <!-- Content -->
-        <div class="content">
+        <!-- Colonne droite (contenu principal) -->
+        <div class="right-column">
             <!-- À propos -->
             <section class="section">
                 <h2 class="section-title">À propos</h2>
                 <p class="about-text">
-                    Développeur passionné, j'interviens sur la création d'applications web, web mobile et mobiles.
-                    Pour le développement web, je maîtrise HTML, CSS, PHP, Symfony, WordPress, React et TypeScript.
-                    Pour les applications mobiles et web mobiles, j'utilise React Native et Expo afin de proposer des solutions performantes et multiplateformes.
-                    Je conçois et gère des bases de données SQL et NoSQL adaptées aux besoins des projets.
-                    J'intègre également des solutions no-code comme Softr, Airtable, Zapier, Figma et WordPress pour accélérer le développement et offrir des alternatives agiles.
+                    Développeur passionné, j'interviens sur la création d'applications web, web mobile et mobiles. Je maîtrise HTML, CSS, PHP, Symfony, WordPress, React et TypeScript pour le web, ainsi que React Native et Expo pour le mobile. Je conçois et gère des bases de données SQL et NoSQL, et j'intègre des solutions no-code (Softr, Airtable, Zapier, Figma) pour accélérer le développement et offrir des alternatives agiles.
                 </p>
             </section>
 
@@ -291,169 +277,79 @@
 
                 <div class="experience-item">
                     <div class="experience-header">
-                        <div>
-                            <div class="experience-position">Développeur Mobile Full Stack</div>
-                            <div class="experience-company">CBD Editor - Click'n Build Designer</div>
-                        </div>
-                        <div class="experience-date">2024 - 2025</div>
+                        <span class="experience-position">Développeur Mobile Full Stack</span> -
+                        <span class="experience-company">CBD Editor</span>
                     </div>
-                    <ul class="experience-description">
-                        <li>Développement d'un éditeur de code mobile innovant et intuitif</li>
-                        <li>Interface utilisateur optimisée pour le développement mobile</li>
-                        <li>Stack technique : TypeScript, React Native, Expo</li>
-                        <li>Fonctionnalités avancées d'édition et de compilation en temps réel</li>
-                    </ul>
+                    <div class="experience-date">2024 - 2025</div>
+                    <div class="experience-description">
+                        Développement d'un éditeur de code mobile avec interface optimisée. Stack: TypeScript, React Native, Expo. Fonctionnalités d'édition et compilation en temps réel.
+                    </div>
                 </div>
 
                 <div class="experience-item">
                     <div class="experience-header">
-                        <div>
-                            <div class="experience-position">Développeur Mobile</div>
-                            <div class="experience-company">MemoryNotes - Application de Bloc-Notes</div>
-                        </div>
-                        <div class="experience-date">2024 - 2025</div>
+                        <span class="experience-position">Développeur Mobile</span> -
+                        <span class="experience-company">MemoryNotes</span>
                     </div>
-                    <ul class="experience-description">
-                        <li>Création d'une application mobile de prise de notes sécurisée</li>
-                        <li>Interface utilisateur intuitive et responsive</li>
-                        <li>Synchronisation cloud et sauvegarde automatique</li>
-                        <li>Fonctionnalités de recherche et d'organisation avancées</li>
-                    </ul>
+                    <div class="experience-date">2024 - 2025</div>
+                    <div class="experience-description">
+                        Application de prise de notes sécurisée avec interface intuitive, synchronisation cloud et sauvegarde automatique. Recherche et organisation avancées.
+                    </div>
                 </div>
 
                 <div class="experience-item">
                     <div class="experience-header">
-                        <div>
-                            <div class="experience-position">Développeur Mobile</div>
-                            <div class="experience-company">SecuMail - Application de Messagerie Sécurisée</div>
-                        </div>
-                        <div class="experience-date">2024 - 2025</div>
+                        <span class="experience-position">Développeur Mobile</span> -
+                        <span class="experience-company">SecuMail</span>
                     </div>
-                    <ul class="experience-description">
-                        <li>Développement d'une application de messagerie hautement sécurisée</li>
-                        <li>Implémentation de protocoles de chiffrement avancés</li>
-                        <li>Interface utilisateur moderne et ergonomique</li>
-                        <li>Gestion multi-comptes et notifications push sécurisées</li>
-                    </ul>
+                    <div class="experience-date">2024 - 2025</div>
+                    <div class="experience-description">
+                        Application de messagerie hautement sécurisée avec protocoles de chiffrement avancés. Gestion multi-comptes et notifications push sécurisées.
+                    </div>
                 </div>
 
                 <div class="experience-item">
                     <div class="experience-header">
-                        <div>
-                            <div class="experience-position">Développeur Mobile Full Stack</div>
-                            <div class="experience-company">Application E-commerce Montres de Luxe</div>
-                        </div>
-                        <div class="experience-date">2024 - 2025</div>
+                        <span class="experience-position">Développeur Mobile Full Stack</span> -
+                        <span class="experience-company">E-commerce Montres de Luxe</span>
                     </div>
-                    <ul class="experience-description">
-                        <li>Développement d'une application mobile e-commerce complète pour montres de luxe</li>
-                        <li>Création du backoffice administrateur avec gestion des produits et commandes</li>
-                        <li>Implémentation de TypeScript, React Native et Expo</li>
-                        <li>Intégration de systèmes de paiement sécurisés</li>
-                    </ul>
+                    <div class="experience-date">2024 - 2025</div>
+                    <div class="experience-description">
+                        Application e-commerce complète avec backoffice administrateur. Gestion produits et commandes. Technologies: TypeScript, React Native, Expo. Intégration paiement sécurisé.
+                    </div>
                 </div>
 
                 <div class="experience-item">
                     <div class="experience-header">
-                        <div>
-                            <div class="experience-position">Développeur Web Full Stack</div>
-                            <div class="experience-company">Plateforme de Réservation Hôtelière</div>
-                        </div>
-                        <div class="experience-date">2024 - 2025</div>
+                        <span class="experience-position">Développeur Web Full Stack</span> -
+                        <span class="experience-company">Plateforme Hôtelière</span>
                     </div>
-                    <ul class="experience-description">
-                        <li>Développement d'une application web mobile-first pour réservations d'hôtel</li>
-                        <li>Architecture complète avec backoffice de gestion</li>
-                        <li>Stack technique : TypeScript, React, Node.js, Express, Tailwind CSS</li>
-                        <li>Système de réservation en temps réel et gestion des disponibilités</li>
-                    </ul>
+                    <div class="experience-date">2024 - 2025</div>
+                    <div class="experience-description">
+                        Application web mobile-first pour réservations avec backoffice. Stack: TypeScript, React, Node.js, Express, Tailwind CSS. Système temps réel.
+                    </div>
                 </div>
 
                 <div class="experience-item">
                     <div class="experience-header">
-                        <div>
-                            <div class="experience-position">Développeur Web Full Stack</div>
-                            <div class="experience-company">Plateforme de Location de Supercars</div>
-                        </div>
-                        <div class="experience-date">2024 - 2025</div>
+                        <span class="experience-position">Développeur Web Full Stack</span> -
+                        <span class="experience-company">Location Supercars</span>
                     </div>
-                    <ul class="experience-description">
-                        <li>Création d'une plateforme de location de véhicules de luxe</li>
-                        <li>Interface utilisateur premium avec expérience immersive</li>
-                        <li>Technologies : TypeScript, React, Node.js, Express, Tailwind CSS</li>
-                        <li>Système de réservation avancé et backoffice complet</li>
-                    </ul>
+                    <div class="experience-date">2024 - 2025</div>
+                    <div class="experience-description">
+                        Plateforme de location de véhicules de luxe avec interface premium. Technologies: TypeScript, React, Node.js, Express, Tailwind. Système de réservation avancé.
+                    </div>
                 </div>
 
                 <div class="experience-item">
                     <div class="experience-header">
-                        <div>
-                            <div class="experience-position">Développeur Game Front-End</div>
-                            <div class="experience-company">Jeu Vidéo Shoot'em Up Multijoueur</div>
-                        </div>
-                        <div class="experience-date">2024 - 2025</div>
+                        <span class="experience-position">Développeur Game Front-End</span> -
+                        <span class="experience-company">Shoot'em Up Multijoueur</span>
                     </div>
-                    <ul class="experience-description">
-                        <li>Développement d'un jeu shoot'em up multijoueur en ligne</li>
-                        <li>Mécaniques de jeu temps réel avec HTML5 Canvas</li>
-                        <li>Stack : HTML5, CSS3, JavaScript vanilla</li>
-                        <li>Système de matchmaking et scores en ligne</li>
-                    </ul>
-                </div>
-            </section>
-
-            <!-- Compétences -->
-            <section class="section">
-                <h2 class="section-title">Compétences Techniques</h2>
-                <div class="skills-grid">
-                    <div class="skill-category">
-                        <div class="skill-category-title">Développement Web</div>
-                        <div class="skill-tags">
-                            <span class="skill-tag">HTML5</span>
-                            <span class="skill-tag">CSS3/SASS</span>
-                            <span class="skill-tag">React</span>
-                            <span class="skill-tag">TypeScript</span>
-                            <span class="skill-tag">PHP</span>
-                            <span class="skill-tag">Symfony</span>
-                            <span class="skill-tag">WordPress</span>
-                        </div>
+                    <div class="experience-date">2024 - 2025</div>
+                    <div class="experience-description">
+                        Jeu multijoueur en ligne avec mécaniques temps réel (HTML5 Canvas). Stack: HTML5, CSS3, JavaScript vanilla. Système de matchmaking et scores.
                     </div>
-
-                    <div class="skill-category">
-                        <div class="skill-category-title">Développement Mobile</div>
-                        <div class="skill-tags">
-                            <span class="skill-tag">React Native</span>
-                            <span class="skill-tag">Expo</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-category">
-                        <div class="skill-category-title">Bases de Données</div>
-                        <div class="skill-tags">
-                            <span class="skill-tag">SQL</span>
-                            <span class="skill-tag">NoSQL</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-category">
-                        <div class="skill-category-title">Design & No-Code</div>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Figma</span>
-                            <span class="skill-tag">Softr</span>
-                            <span class="skill-tag">Airtable</span>
-                            <span class="skill-tag">Zapier</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Centres d'intérêt -->
-            <section class="section">
-                <h2 class="section-title">Centres d'Intérêt</h2>
-                <div class="hobbies">
-                    <div class="hobby-item">Sport - Force athlétique & Cardio boxing</div>
-                    <div class="hobby-item">Lecture - Science fiction & Psychologie</div>
-                    <div class="hobby-item">Arts martiaux - Kung fu & Boxe thaï</div>
                 </div>
             </section>
         </div>
