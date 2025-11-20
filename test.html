@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Advanced Futuristic HUD - VR/AR Ready</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0f1a24 0%, #1a2a3a 50%, #0f1a24 100%);
+            font-family: 'Courier New', monospace;
+            position: relative;
+            touch-action: none;
+        }
+
+        /* Grid background with perspective */
+        .grid-background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(100, 200, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(100, 200, 255, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            transform: perspective(600px) rotateX(60deg);
+            transform-origin: center bottom;
+            animation: gridMove 25s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 0 40px;
+            }
+        }
+
+        /* Main HUD container - 45 degree tilt */
+        .hud-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(700px, 90vw);
+            height: min(700px, 90vh);
+        }
+
+        /* Central circle system with 45deg tilt */
+        .circle-system {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) perspective(1200px) rotateX(-45deg) rotateY(0deg);
+            width: min(500px, 70vw);
+            height: min(500px, 70vw);
+            animation: float 6s ease-in-out infinite;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) perspective(1200px) rotateX(-45deg) rotateY(0deg) translateY(0px);
+            }
+
+            50% {
+                transform: translate(-50%, -50%) perspective(1200px) rotateX(-45deg) rotateY(0deg) translateY(-15px);
+            }
+        }
+
+        /* Clickable ring class */
+        .clickable-ring {
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+            transform-style: preserve-3d;
+        }
+
+        .clickable-ring:hover {
+            filter: brightness(1.2);
+        }
+
+        .clickable-ring.elevated {
+            transform: translate(-50%, -50%) translateZ(30px) !important;
+            box-shadow:
+                0 0 40px rgba(255, 120, 60, 1),
+                0 0 80px rgba(255, 120, 60, 0.6),
+                inset 0 0 40px rgba(255, 120, 60, 0.5);
+        }
+
+        /* Outer ring - thick glowing orange */
+        .outer-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: clamp(4px, 1.5vw, 8px) solid rgba(255, 120, 60, 0.6);
+            box-shadow:
+                0 0 30px rgba(255, 120, 60, 0.8),
+                0 0 60px rgba(255, 120, 60, 0.4),
+                inset 0 0 30px rgba(255, 120, 60, 0.3);
+            animation: rotateClockwise 25s linear infinite;
+        }
+
+        @keyframes rotateClockwise {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        /* Ring segment */
+        .ring-segment {
+            position: absolute;
+            width: clamp(20px, 5vw, 30px);
+            height: clamp(4px, 1.5vw, 8px);
+            background: linear-gradient(90deg, transparent, rgba(255, 180, 100, 1), transparent);
+            border-radius: 4px;
+            box-shadow: 0 0 20px rgba(255, 180, 100, 1);
+            transform-origin: center;
+        }
+
+        /* Bright hotspots */
+        .hotspot {
+            position: absolute;
+            width: clamp(8px, 2vw, 12px);
+            height: clamp(8px, 2vw, 12px);
+            background: radial-gradient(circle, #ffffff 0%, rgba(255, 200, 150, 1) 50%, transparent 100%);
+            border-radius: 50%;
+            box-shadow:
+                0 0 20px #ffffff,
+                0 0 40px rgba(255, 180, 100, 0.8);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.7;
+                transform: scale(1.3);
+            }
+        }
+
+        /* Middle ring */
+        .middle-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 88%;
+            height: 88%;
+            border-radius: 50%;
+            border: clamp(2px, 1vw, 4px) solid rgba(255, 100, 50, 0.5);
+            box-shadow:
+                0 0 20px rgba(255, 100, 50, 0.6),
+                inset 0 0 20px rgba(255, 100, 50, 0.3);
+            animation: rotateCounterClockwise 18s linear infinite;
+        }
+
+        @keyframes rotateCounterClockwise {
+            from {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+        }
+
+        /* Tick marks */
+        .tick-marks {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 78%;
+            height: 78%;
+        }
+
+        .tick {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 2px;
+            height: clamp(8px, 2vw, 12px);
+            background: rgba(100, 200, 255, 0.7);
+            transform-origin: center calc(min(195px, 27vw));
+            box-shadow: 0 0 6px rgba(100, 200, 255, 0.9);
+        }
+
+        .tick.major {
+            height: clamp(12px, 3vw, 18px);
+            width: 3px;
+            background: rgba(100, 220, 255, 0.9);
+            box-shadow: 0 0 10px rgba(100, 220, 255, 1);
+        }
+
+        /* Inner core */
+        .inner-core {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 65%;
+            height: 65%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(15, 35, 50, 0.9) 0%, rgba(10, 25, 35, 0.95) 100%);
+            border: 2px solid rgba(100, 200, 255, 0.4);
+            box-shadow:
+                0 0 40px rgba(100, 200, 255, 0.3),
+                inset 0 0 40px rgba(100, 200, 255, 0.2);
+        }
+
+        /* Crosshair */
+        .crosshair {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 45%;
+            height: 45%;
+        }
+
+        .crosshair-line {
+            position: absolute;
+            background: rgba(100, 200, 255, 0.7);
+            box-shadow: 0 0 8px rgba(100, 200, 255, 0.9);
+        }
+
+        .crosshair-h {
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            transform: translateY(-50%);
+        }
+
+        .crosshair-v {
+            left: 50%;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            transform: translateX(-50%);
+        }
+
+        /* Crosshair bars */
+        .crosshair-bar {
+            position: absolute;
+            width: clamp(15px, 4vw, 25px);
+            height: clamp(4px, 1vw, 6px);
+            background: rgba(100, 200, 255, 0.8);
+            border: 1px solid rgba(100, 200, 255, 1);
+            box-shadow: 0 0 10px rgba(100, 200, 255, 0.8);
+        }
+
+        .bar-top {
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .bar-bottom {
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .bar-left {
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%) rotate(90deg);
+        }
+
+        .bar-right {
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%) rotate(90deg);
+        }
+
+        /* Side circles */
+        .side-circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 80, 60, 0.6);
+            box-shadow:
+                0 0 20px rgba(255, 80, 60, 0.5),
+                inset 0 0 20px rgba(255, 80, 60, 0.3);
+        }
+
+        .side-circle-left-1 {
+            width: clamp(100px, 20vw, 140px);
+            height: clamp(100px, 20vw, 140px);
+            top: 55%;
+            left: clamp(-70px, -12vw, -90px);
+            transform: translateY(-50%);
+            animation: rotateClockwise 15s linear infinite;
+        }
+
+        .side-circle-left-2 {
+            width: clamp(60px, 12vw, 80px);
+            height: clamp(60px, 12vw, 80px);
+            top: 25%;
+            left: clamp(-40px, -8vw, -50px);
+            animation: rotateCounterClockwise 12s linear infinite;
+        }
+
+        .side-circle-right {
+            width: clamp(110px, 22vw, 150px);
+            height: clamp(110px, 22vw, 150px);
+            top: 25%;
+            right: clamp(-75px, -13vw, -85px);
+            animation: rotateClockwise 14s linear infinite;
+        }
+
+        /* X marks */
+        .x-mark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 55%;
+            height: 55%;
+        }
+
+        .x-mark::before,
+        .x-mark::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 60, 40, 0.8);
+            box-shadow: 0 0 12px rgba(255, 60, 40, 1);
+        }
+
+        .x-mark::before {
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+
+        .x-mark::after {
+            transform: translate(-50%, -50%) rotate(-45deg);
+        }
+
+        /* Connection lines */
+        .connection-line {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 120, 60, 0.4), transparent);
+            box-shadow: 0 0 4px rgba(255, 120, 60, 0.6);
+        }
+
+        /* Progress bar */
+        .data-bar {
+            position: absolute;
+            bottom: clamp(60px, 12vh, 80px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: clamp(180px, 40vw, 220px);
+            height: clamp(25px, 5vh, 35px);
+            background: rgba(15, 30, 45, 0.7);
+            border: 2px solid rgba(255, 120, 60, 0.6);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow:
+                0 0 15px rgba(255, 120, 60, 0.4),
+                inset 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .data-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg,
+                    rgba(255, 100, 50, 0.9),
+                    rgba(255, 150, 80, 0.9),
+                    rgba(255, 180, 100, 1));
+            width: 0%;
+            animation: fillBar 4s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(255, 120, 60, 1);
+            position: relative;
+        }
+
+        .data-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40px;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4));
+        }
+
+        @keyframes fillBar {
+
+            0%,
+            100% {
+                width: 25%;
+            }
+
+            50% {
+                width: 78%;
+            }
+        }
+
+        /* Dots indicator */
+        .dots-indicator {
+            position: absolute;
+            bottom: clamp(30px, 6vh, 40px);
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: clamp(6px, 1.5vw, 10px);
+        }
+
+        .dot {
+            width: clamp(6px, 1.5vw, 9px);
+            height: clamp(6px, 1.5vw, 9px);
+            background: rgba(255, 120, 60, 0.3);
+            border-radius: 50%;
+            border: 1px solid rgba(255, 120, 60, 0.5);
+            animation: dotPulse 2s ease-in-out infinite;
+        }
+
+        .dot:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .dot:nth-child(4) {
+            animation-delay: 0.6s;
+        }
+
+        .dot:nth-child(5) {
+            animation-delay: 0.8s;
+        }
+
+        .dot:nth-child(6) {
+            animation-delay: 1s;
+        }
+
+        .dot:nth-child(7) {
+            animation-delay: 1.2s;
+        }
+
+        .dot:nth-child(8) {
+            animation-delay: 1.4s;
+        }
+
+        @keyframes dotPulse {
+
+            0%,
+            100% {
+                background: rgba(255, 120, 60, 0.3);
+                box-shadow: none;
+                transform: scale(1);
+            }
+
+            50% {
+                background: rgba(255, 120, 60, 1);
+                box-shadow: 0 0 12px rgba(255, 120, 60, 1);
+                transform: scale(1.2);
+            }
+        }
+
+        /* Particles */
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 150, 80, 0.9);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 150, 80, 1);
+            animation: particleFloat 5s ease-in-out infinite;
+        }
+
+        @keyframes particleFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+                opacity: 0;
+            }
+
+            10%,
+            90% {
+                opacity: 1;
+            }
+
+            50% {
+                transform: translate(var(--tx), var(--ty));
+            }
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #ffffff;
+            animation: sparkleAnim 1s ease-out forwards;
+        }
+
+        @keyframes sparkleAnim {
+            0% {
+                opacity: 0;
+                transform: scale(0);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+        }
+
+        /* Labels */
+        .label {
+            position: absolute;
+            color: rgba(255, 120, 60, 0.7);
+            font-size: clamp(7px, 1.5vw, 9px);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 8px rgba(255, 120, 60, 0.8);
+        }
+
+        .label-top {
+            top: clamp(20px, 4vh, 30px);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .label-top-left {
+            top: clamp(30px, 5vh, 40px);
+            left: clamp(60px, 10vw, 80px);
+        }
+
+        /* Scanline */
+        .scanline {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom,
+                    transparent 0%,
+                    rgba(100, 200, 255, 0.03) 50%,
+                    transparent 100%);
+            animation: scan 5s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% {
+                transform: translateY(-100%);
+            }
+
+            100% {
+                transform: translateY(100%);
+            }
+        }
+
+        /* Glow layer */
+        .glow-layer {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 120, 60, 0.1) 0%, transparent 70%);
+            animation: glowPulse 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                opacity: 0.5;
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+        }
+
+        /* VR/AR optimization */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Mobile/Tablet responsive */
+        @media (max-width: 768px) {
+            .circle-system {
+                width: 85vw;
+                height: 85vw;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="grid-background"></div>
+    <div class="scanline"></div>
+
+    <div class="hud-container">
+        <!-- Text labels -->
+        <div class="label label-top">TARGETING SYSTEM ACTIVE</div>
+        <div class="label label-top-left">SYS: ONLINE</div>
+
+        <!-- Main circle system -->
+        <div class="circle-system">
+            <!-- Glow layer -->
+            <div class="glow-layer"></div>
+
+            <!-- Outer ring (clickable) -->
+            <div class="outer-ring clickable-ring" id="outerRing" data-ring="outer"></div>
+
+            <!-- Middle ring (clickable) -->
+            <div class="middle-ring clickable-ring" id="middleRing" data-ring="middle"></div>
+
+            <!-- Tick marks -->
+            <div class="tick-marks" id="tickMarks"></div>
+
+            <!-- Inner core (clickable) -->
+            <div class="inner-core clickable-ring" id="innerCore" data-ring="inner">
+                <div class="crosshair">
+                    <div class="crosshair-line crosshair-h"></div>
+                    <div class="crosshair-line crosshair-v"></div>
+                    <div class="crosshair-bar bar-top"></div>
+                    <div class="crosshair-bar bar-bottom"></div>
+                    <div class="crosshair-bar bar-left"></div>
+                    <div class="crosshair-bar bar-right"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Side circles -->
+        <div class="side-circle side-circle-left-1 clickable-ring" data-ring="side-left-1">
+            <div class="x-mark"></div>
+        </div>
+        <div class="side-circle side-circle-left-2 clickable-ring" data-ring="side-left-2">
+            <div class="x-mark"></div>
+        </div>
+        <div class="side-circle side-circle-right clickable-ring" data-ring="side-right">
+            <div class="x-mark"></div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="data-bar">
+            <div class="data-bar-fill"></div>
+        </div>
+
+        <!-- Dots indicator -->
+        <div class="dots-indicator">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+
+        <!-- Particles container -->
+        <div id="particles"></div>
+    </div>
+
+    <script>
+        // Generate tick marks
+        const tickMarks = document.getElementById('tickMarks');
+        for (let i = 0; i < 60; i++) {
+            const tick = document.createElement('div');
+            tick.className = i % 5 === 0 ? 'tick major' : 'tick';
+            tick.style.transform = `translate(-50%, -50%) rotate(${i * 6}deg)`;
+            tickMarks.appendChild(tick);
+        }
+
+        // Add glowing segments to outer ring
+        const outerRing = document.getElementById('outerRing');
+        const segmentPositions = [0, 45, 90, 135, 180, 225, 270, 315];
+        segmentPositions.forEach(angle => {
+            const segment = document.createElement('div');
+            segment.className = 'ring-segment';
+            segment.style.top = '50%';
+            segment.style.left = '50%';
+            const radius = window.innerWidth < 768 ? 'calc(42.5vw - 20px)' : '250px';
+            segment.style.transform = `translate(-50%, -50%) rotate(${angle}deg) translateY(-${radius})`;
+            outerRing.appendChild(segment);
+        });
+
+        // Add hotspots
+        const hotspotPositions = [30, 120, 210, 300];
+        hotspotPositions.forEach(angle => {
+            const hotspot = document.createElement('div');
+            hotspot.className = 'hotspot';
+            hotspot.style.top = '50%';
+            hotspot.style.left = '50%';
+            const radius = window.innerWidth < 768 ? 'calc(42.5vw - 20px)' : '250px';
+            hotspot.style.transform = `translate(-50%, -50%) rotate(${angle}deg) translateY(-${radius})`;
+            outerRing.appendChild(hotspot);
+        });
+
+        // Generate particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            const startX = Math.random() * 100;
+            const startY = Math.random() * 100;
+            const tx = (Math.random() - 0.5) * 100;
+            const ty = (Math.random() - 0.5) * 100;
+
+            particle.style.left = startX + '%';
+            particle.style.top = startY + '%';
+            particle.style.setProperty('--tx', tx + 'px');
+            particle.style.setProperty('--ty', ty + 'px');
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            particle.style.animationDuration = (4 + Math.random() * 3) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Sparkles
+        setInterval(() => {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            const angle = Math.random() * 360;
+            const radius = window.innerWidth < 768 ? 'calc(42.5vw - 30px)' : '230px';
+            sparkle.style.top = '50%';
+            sparkle.style.left = '50%';
+            sparkle.style.transform = `translate(-50%, -50%) rotate(${angle}deg) translateY(-${radius})`;
+            outerRing.appendChild(sparkle);
+
+            setTimeout(() => sparkle.remove(), 1000);
+        }, 600);
+
+        // Click/Touch interaction for rings
+        const clickableRings = document.querySelectorAll('.clickable-ring');
+
+        clickableRings.forEach(ring => {
+            // Mouse click
+            ring.addEventListener('click', function (e) {
+                e.stopPropagation();
+                this.classList.toggle('elevated');
+            });
+
+            // Touch support
+            ring.addEventListener('touchstart', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                this.classList.toggle('elevated');
+            }, { passive: false });
+
+            // VR/AR pointer events
+            ring.addEventListener('pointerdown', function (e) {
+                if (e.pointerType === 'pen' || e.pointerType === 'touch') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    this.classList.toggle('elevated');
+                }
+            });
+        });
+
+        // Prevent default touch behaviors
+        document.addEventListener('touchmove', function (e) {
+            e.preventDefault();
+        }, { passive: false });
+
+        // VR/AR WebXR support detection
+        if ('xr' in navigator) {
+            navigator.xr.isSessionSupported('immersive-vr').then((supported) => {
+                if (supported) {
+                    console.log('VR supported');
+                }
+            });
+
+            navigator.xr.isSessionSupported('immersive-ar').then((supported) => {
+                if (supported) {
+                    console.log('AR supported');
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
