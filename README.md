@@ -4,12 +4,15 @@ Générateur de CV au format ATS (Applicant Tracking System) optimisé pour Arna
 
 ## 📋 Description
 
-Ce projet génère un CV professionnel au format PDF optimisé pour les systèmes de suivi des candidatures (ATS). Le CV est créé à partir des données extraites du CV Matrix original, sans les animations et transitions, avec une mise en page moderne et colorée tout en restant compatible ATS.
+Ce projet génère un CV professionnel **d'une seule page** au format PDF optimisé pour les systèmes de suivi des candidatures (ATS). Le CV est créé à partir des données extraites du CV Matrix original, sans les animations et transitions, avec une mise en page moderne et colorée tout en restant compatible ATS.
 
 ## ✨ Caractéristiques
 
+- **Format une page** : CV condensé sur une seule page A4 comme requis par les standards ATS
 - **Optimisation ATS** : Structure HTML sémantique et lisible par les ATS
-- **Design moderne** : Mise en page professionnelle avec couleurs et typographie élégante
+- **Design moderne 2 colonnes** :
+  - Sidebar gauche (35%) : Profil, contact, compétences, centres d'intérêt
+  - Contenu principal (65%) : À propos et expériences professionnelles
 - **Informations complètes** :
   - Profil et coordonnées
   - Expériences professionnelles détaillées (7 projets)
@@ -46,10 +49,11 @@ Le PDF sera généré dans le fichier `CV-Arnaud-Barotteaux-ATS.pdf`.
 
 ## 🎨 Design
 
-Le CV utilise une palette de couleurs professionnelle :
-- Header : Dégradé bleu (#0a2540 → #1a4d7a)
-- Accents : Cyan (#00b4d8)
-- Police : Inter (moderne et lisible)
+Le CV utilise une mise en page 2 colonnes avec une palette de couleurs professionnelle :
+- **Sidebar gauche** : Dégradé bleu (#0a2540 → #1a4d7a) pour profil, contact, compétences et hobbies
+- **Contenu principal** : Fond blanc avec accents cyan (#00b4d8) pour les expériences
+- **Police** : Inter (moderne et lisible)
+- **Format** : Exactement 1 page A4 (210mm × 297mm)
 
 ## 📊 Contenu du CV
 
