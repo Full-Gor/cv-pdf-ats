@@ -33,14 +33,17 @@
             margin: 0 auto;
             background: white;
             display: flex;
+            overflow: hidden;
         }
 
         /* Colonne gauche */
         .left-column {
-            width: 35%;
+            width: 70mm;
+            min-width: 70mm;
+            max-width: 70mm;
             background: linear-gradient(180deg, #0a2540 0%, #1a4d7a 100%);
             color: white;
-            padding: 20px 18px;
+            padding: 20px 15px;
         }
 
         .profile-section {
@@ -49,8 +52,8 @@
         }
 
         .profile-image {
-            width: 100px;
-            height: 100px;
+            width: 90px;
+            height: 90px;
             border-radius: 50%;
             object-fit: cover;
             border: 3px solid rgba(255, 255, 255, 0.3);
@@ -126,8 +129,9 @@
 
         /* Colonne droite */
         .right-column {
-            width: 65%;
-            padding: 20px 20px 20px 18px;
+            width: 140mm;
+            padding: 20px 15px 20px 15px;
+            overflow: hidden;
         }
 
         .section {
